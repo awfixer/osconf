@@ -36,6 +36,7 @@ A package whose upstream is not a GitHub/npm/apt source can ship an executable `
 - `packages/discord-canary` — `updates.discord.com`; pin lives in `sources.json`, `update.py --check` reports without writing
 - `packages/discord-phoenix` — stable Phoenix channel; same `sources.json` / `update.py` layout
 - `packages/opencode-desktop` — opencode.ai desktop update API; `update.py` reads the `linux-x64-appimage` target's version, URL, and SHA-256 into `sources.json`
+- `packages/command-code-desktop` — `commandcode.ai/download/linux?arch=x64` redirect / `CommandCodeAI/desktop` releases; `update.py` pins the latest Linux amd64 `.deb` URL and SHA-256 into `sources.json`
 
 ### Automatic updates
 
@@ -79,7 +80,7 @@ Imported modules in `modules/default.nix`:
 - **desktop** — SDDM Wayland with the `sddm-astronaut` theme, dconf/gvfs, upower, power-profiles-daemon, Intel iGPU graphics, `NIXOS_OZONE_WL=1`. libinput tapping is disabled because nixpkgs Weston/libinput 1.33.0 aborts on this laptop's Apple SPI touchpad at the SDDM greeter; acwm uses its own locked libinput 1.31.3.
 - **acwm** — Wayland session default, login entry, oo7 Secret Service/portal, and absolute-path overrides for the `acwm-portal` user units
 - **1password** — browser support manifest, allowed browser list, and Chromium-family native messaging hosts (Helium, Orion GTK, Brave)
-- **chromium** — system Chromium with the 1Password extension and `FIRECRAWL_CHROME_PATH`
+- **chromium** — system Chromium with the 1Password extension, `FIRECRAWL_CHROME_PATH`, and a shared managed DoH policy pointing Chromium-family browsers (including Helium) at NextDNS
 - **firewall** — inbound traffic dropped, no open ports, ping disabled, OpenSSH server and initrd SSH disabled
 - **security** — AppArmor, auditd rules, USBGuard, fwupd, sudo hardening, PAM fail delays, kernel hardening sysctls and cmdline params
 - **privacy** — Tor Browser, Mullvad Browser, tor/torsocks/nyx and Mullvad VPN installed; all tor and mullvad daemons left off
@@ -108,7 +109,7 @@ Imported modules in `home-manager/default.nix` configure user `awfixer`:
 - **rust** — nightly cargo wrapper (cranelift for dev, llvm for debugging) and cargo config
 - **bun** / **bun-only** — pinned `bun add --global` CLIs plus the Bun-only guard: `node`, `nodejs`, `npm`, `npx`, `pnpm`, `pnpx`, `yarn`, `yarnpkg`, and `corepack` are shadowed in the user profile by a launcher that exits 127 with a JSON error naming the `bun`/`bunx` replacement (and transparently re-execs `#!/usr/bin/env node` CLIs under `~/.bun/install/global` with Bun)
 - **grok-shebangs** — activation rewrites `#!/bin/bash` shebangs under `~/.grok` and Hyprland custom scripts so NixOS can exec plugin hooks
-- **apps** — Gloomberb, Grok Bot, Grok Build, Hermes Agent (CLI + desktop), OpenCode Desktop, Kraken Desktop, Spotifast, Penguin Mail, Wispr Flow
+- **apps** — Command Code Desktop, Gloomberb, Grok Bot, Grok Build, Hermes Agent (CLI + desktop), OpenCode Desktop, Kraken Desktop, Spotifast, Penguin Mail, Wispr Flow
 - **readest** — wrapper persists Readest's CEF cache under `$XDG_STATE_HOME/readest` so cache cleanup doesn't log it out; desktop entry overridden
 - **keyring** — oo7 Secret Service (gnome-keyring off), libsecret, Seahorse, sops/age; `SOPS_AGE_KEY_FILE` set
 - **git** / **ssh** — active identity `awfixer` (switchable to `solved`), 1Password SSH agent for login and signing, `SSH_AUTH_SOCK` pointed at the 1Password agent
@@ -118,7 +119,7 @@ Imported modules in `home-manager/default.nix` configure user `awfixer`:
 - **appearance** — dark mode via GSettings/dconf
 - **packages** — CLI/GUI utilities, session helpers (gnome-calendar, power stats, mission-center, wlogout), on-demand LibreOffice, OnlyOffice, Ente Auth/Desktop, Filen
 - **user-dirs** — XDG user directories including `~/Projects`, locale `en_US`
-- **default.nix** — XDG MIME defaults: Chromium for HTML, Helium for HTTP(S), OnlyOffice for MS Office formats, LibreOffice for ODF, plus deep links (`kraken`, `cursor`, `grokbot`, `sand`, `wispr-flow`, `opencode`, `readest`, `discord` → Discord Phoenix)
+- **default.nix** — XDG MIME defaults: Chromium for HTML, Helium for HTTP(S), OnlyOffice for MS Office formats, LibreOffice for ODF, plus deep links (`kraken`, `cursor`, `grokbot`, `sand`, `wispr-flow`, `opencode`, `commandcode`, `readest`, `discord` → Discord Phoenix)
 
 ## Exported packages
 
@@ -143,6 +144,7 @@ nix build .#kraken-desktop
 | `spotifast` | Spotifast native Spotify client |
 | `penguin-mail` | Penguin Mail (GTK4 / WebKitGTK) |
 | `wispr-flow` | Wispr Flow voice dictation (AppImage, patched for NixOS) |
+| `command-code-desktop` | Command Code desktop (latest Linux amd64 `.deb` from `CommandCodeAI/desktop`) |
 | `opencode-desktop` | OpenCode desktop (latest Linux x64 AppImage from opencode.ai) |
 | `rootapp` | Root community chat app (Linux x64 AppImage, patched for NixOS) |
 | `omnidiff` | Content-aware diff for code, images, fonts, archives, PDFs; includes zsh completion |

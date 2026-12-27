@@ -13,6 +13,7 @@
       gloomberb = final.callPackage ../packages/gloomberb { };
       grok-build-desktop = final.callPackage ../packages/grok-build-desktop { };
       grok-bot = final.callPackage ../packages/grok-bot { };
+      command-code-desktop = final.callPackage ../packages/command-code-desktop { };
       rootapp = final.callPackage ../packages/rootapp { };
       discord-canary = final.callPackage ../packages/discord-canary { };
       discord-phoenix = final.callPackage ../packages/discord-phoenix { };

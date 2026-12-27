@@ -11,6 +11,13 @@ in
   programs.chromium = {
     enable = true;
     extensions = [ onePasswordExtId ];
+    # Helium reads /etc/chromium/policies too. It does not expose custom
+    # secure DNS in its settings, and Chromium's DoH template policy requires
+    # an https:// URL template (a bare hostname is rejected).
+    extraOpts = {
+      DnsOverHttpsMode = "secure";
+      DnsOverHttpsTemplates = "https://dns.nextdns.io/3c934b";
+    };
   };
 
   # firecrawl-local looks for a Chrome/Chromium in FHS paths (/usr/bin/chromium

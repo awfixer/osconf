@@ -60,9 +60,9 @@
       "version": 1
     },
     "discord_utils": {
-      "hash": "sha256-CDM9UpnLEyc1BbipIa1B+cS6VG7bxYmQavT3cctRuAg=",
-      "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/5/full.distro",
-      "version": 5
+      "hash": "sha256-AhumrHWVszq6t2NSvwBkkeG/5hMFV7zpMnlHFLa6zag=",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/7/full.distro",
+      "version": 7
     },
     "discord_voice": {
       "hash": "sha256-D66a4ONqX/dQ9bJP9kshYbubL4GoWJm6v1miKj9QCME=",

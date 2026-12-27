@@ -137,6 +137,7 @@
           gloomberb = pkgs.callPackage ./packages/gloomberb { };
           grok-build-desktop = pkgs.callPackage ./packages/grok-build-desktop { };
           grok-bot = pkgs.callPackage ./packages/grok-bot { };
+          command-code-desktop = pkgs.callPackage ./packages/command-code-desktop { };
           opencode-desktop = pkgs.callPackage ./packages/opencode-desktop { };
           rootapp = pkgs.callPackage ./packages/rootapp { };
           discord-canary = pkgs.callPackage ./packages/discord-canary { };

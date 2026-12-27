@@ -18,6 +18,7 @@
       "x-scheme-handler/sand" = [ "grok-bot.desktop" ];
       "x-scheme-handler/wispr-flow" = [ "ai.wispr.Flow.desktop" ];
       "x-scheme-handler/opencode" = [ "ai.opencode.desktop.desktop" ];
+      "x-scheme-handler/commandcode" = [ "command-code.desktop" ];
       # Readest OAuth callback (and other readest:// deep links).
       "x-scheme-handler/readest" = [ "readest.desktop" ];
       # Discord deep links.
@@ -63,6 +64,7 @@
     ./grok-build-desktop.nix
     ./grok-bot.nix
     ./opencode-desktop.nix
+    ./command-code-desktop.nix
     ./kraken.nix
     ./spotifast.nix
     ./penguin-mail.nix
