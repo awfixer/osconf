@@ -10,9 +10,9 @@
       "version": 1
     },
     "discord_desktop_core": {
-      "hash": "sha256-jb1yhnqbzKCURDjheTbw0uu2yEmb2C0NSABEZUDUZLY=",
-      "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_desktop_core/2/full.distro",
-      "version": 2
+      "hash": "sha256-Dz5jlyNSiIYWe61/no9vFhSYaRkjHRFap68sLskN9UE=",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_desktop_core/3/full.distro",
+      "version": 3
     },
     "discord_dispatch": {
       "hash": "sha256-l8MjEBW+jYV0nnmgrsp9r59AwvYGnBzyfS+pKGQjFuI=",

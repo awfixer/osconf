@@ -7,17 +7,17 @@
         "oo7": "oo7"
       },
       "locked": {
-        "lastModified": 1797895503,
-        "narHash": "sha256-DS3bZ2WMkPRrcTGCKBjmfBN9QHYb4KNVeCypYKdBIKQ=",
-        "ref": "refs/heads/master",
-        "rev": "21b71883fdbe1c9f6cf39a4c293b8a298866493f",
-        "revCount": 240,
-        "type": "git",
-        "url": "file:///home/awfixer/Projects/acwm"
+        "lastModified": 1798511794,
+        "narHash": "sha256-+xhzolNb0G8YKDmclEr8jhlMQfR2/vOJ/dypI5I80xo=",
+        "owner": "awfixer",
+        "repo": "acwm",
+        "rev": "23b3901c1a9c0034ed6483774175b6db7b333d80",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/awfixer/Projects/acwm"
+        "owner": "awfixer",
+        "repo": "acwm",
+        "type": "github"
       }
     },
     "flake-parts": {

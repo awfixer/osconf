@@ -2,8 +2,8 @@
   description = "NixOS configuration with acwm";
 
   # Branch inputs move with `nfu`. Tag inputs such as nix-flatpak move with
-  # scripts/update-pins.py. The local acwm path input is left alone. A
-  # `# update: skip` here in the first 20 lines would freeze this whole flake.
+  # scripts/update-pins.py. A `# update: skip` here in the first 20 lines
+  # would freeze this whole flake.
   #
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -16,13 +16,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
-    # acwm (local Zig Wayland compositor). Keep its own locked nixpkgs for
-    # now: it pins libinput 1.31.3 / wlroots 0.20.2, avoiding the system
-    # nixpkgs libinput 1.33.0 touchpad SIGABRT on this laptop. Use git+file
-    # rather than path: so ignored build trees (.zig-cache, result*) stay out
-    # of the flake input hash/store.
+    # acwm (Zig Wayland compositor) from GitHub. Keep its own locked nixpkgs
+    # for now: it pins libinput 1.31.3 / wlroots 0.20.2, avoiding the system
+    # nixpkgs libinput 1.33.0 touchpad SIGABRT on this laptop. Branch input:
+    # `nfu` advances the pin.
     acwm = {
-      url = "git+file:///home/awfixer/Projects/acwm";
+      url = "github:awfixer/acwm";
     };
     # Latest nightly. Toolchain is modules/rust.nix; cargo config is
     # home-manager/rust.nix. Branch input: `nfu` advances the pin.
