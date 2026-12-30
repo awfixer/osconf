@@ -34,6 +34,7 @@
   environment.systemPackages = with pkgs; [
     signal-desktop
     telegram-desktop
+    obsidian
     ffmpeg
     mediainfo
     gource

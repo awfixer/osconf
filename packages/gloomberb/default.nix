@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation rec {
   pname = "gloomberb";
-  version = "0.21.9";
+  version = "0.21.10";
 
   src = fetchurl {
     url = "https://github.com/gloom-sh/gloomberb/releases/download/v${version}/gloomberb-linux-x64.gz";
-    hash = "sha256-3uZmWmp0Wx6H0llzeS7rAu2AYHdEKOIbYG9J4/JY2GA=";
+    hash = "sha256-4PRxWtvWet2yRVsVB2bEfwJxTewSbLeBqiqHwWGqP+g=";
   };
 
   # Single gzipped ELF, not a source tree.
