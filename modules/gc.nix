@@ -172,20 +172,20 @@ let
     exit 0
   '';
 
-  # cargo-sweep --time is whole days. On relatime, fingerprint atime stays at
-  # creation until the file is rewritten, so a short window deletes artifacts
-  # a build is still reading. Seven days keeps incremental state across a work
-  # week. Kache holds the copy that survives a sweep.
-  cargoSweep = pkgs.writeShellScript "cargo-sweep-projects" ''
+  # cargo-clean-all deletes each project's whole target/ directory when its
+  # contents were last modified more than N days ago. Seven days keeps
+  # incremental state across a work week. Kache holds the cache that survives
+  # the clean.
+  cargoSweep = pkgs.writeShellScript "cargo-clean-all-projects" ''
     set -eu
     export PATH="${lib.makeBinPath [ pkgs.rust-nightly pkgs.procps pkgs.coreutils ]}:$PATH"
     if pgrep -x rustc >/dev/null 2>&1 || pgrep -x cargo >/dev/null 2>&1 || pgrep -x kache >/dev/null 2>&1; then
-      echo "cargo, rustc, or kache is running; skipping sweep"
+      echo "cargo, rustc, or kache is running; skipping clean"
       exit 0
     fi
     root="$HOME/Projects"
     mkdir -p "$root"
-    exec ${lib.getExe pkgs.cargo-sweep} sweep --recursive --time ${toString cfg.cargoSweepDays} "$root"
+    exec ${lib.getExe pkgs.cargo-clean-all} --yes --keep-days ${toString cfg.cargoSweepDays} "$root"
   '';
 
   cacheClean = pkgs.writeShellScript "awfixeros-cache-clean" ''
@@ -303,9 +303,9 @@ in
     allVolumes.enable = cfg.dockerPruneVolumes;
   };
 
-  # Cargo target sweep (moved from home-manager/rust.nix).
+  # Cargo target cleanup (moved from home-manager/rust.nix).
   systemd.user.services.cargo-sweep = lib.mkIf cfg.cargoSweep {
-    description = "Delete Cargo build artifacts older than ${toString cfg.cargoSweepDays} days under ~/Projects";
+    description = "Delete Cargo target/ directories not compiled in the last ${toString cfg.cargoSweepDays} days under ~/Projects";
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${cargoSweep}";

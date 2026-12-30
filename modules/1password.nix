@@ -25,30 +25,16 @@ let
   # Executable basenames for 1Password BrowserSupport allow-list
   # (/etc/1password/custom_allowed_browsers). Must match the on-disk binary
   # name (basename of /proc/<pid>/exe), not necessarily /proc/comm.
-  # Helium → helium; Orion GTK flatpak command → oriongtk.
-  # Note: Orion renames its process comm to "main"; allow-list still uses
-  # the executable basename `oriongtk`.
+  # Helium → helium.
   allowedBrowsers = ''
     helium
-    oriongtk
-    brave
   '';
 
   # Config dirs where Chromium-style Native Messaging Hosts are read.
   # Relative to $HOME/.config/ unless absolute (see seed script).
-  # Orion GTK beta is the Flatpak (com.kagi.OrionGtk). Config lives at:
-  #   ~/.var/app/com.kagi.OrionGtk/...
   nmhConfigDirs = [
     # relative → $HOME/.config/<dir>/NativeMessagingHosts
     "net.imput.helium"
-    "com.kagi.OrionGtk"
-    "oriongtk"
-  ];
-
-  # Absolute-under-home paths (not under .config).
-  nmhHomeRelativeDirs = [
-    ".var/app/com.kagi.OrionGtk/config"
-    ".var/app/com.kagi.OrionGtk/config/chromium"
   ];
 
   # packages/1password patchelfs the bundled 1password-mcp and links it on
@@ -99,21 +85,20 @@ in
   environment.etc = {
     # 1Password only trusts browsers on its built-in list, or entries here.
     # Docs: https://support.1password.com/additional-browsers/
-    # Own this path exclusively (chromium.nix used to also set it).
+    # Own this path exclusively.
     "1password/custom_allowed_browsers" = lib.mkForce {
       text = allowedBrowsers;
       # Executable bit is conventional for this file on 1Password's docs/examples.
       mode = "0755";
     };
 
-    # Helium (and other Chromium forks) can read system NMH from here.
-    # packages/helium binds /etc/chromium into its environment.
+    # Helium reads system NMH from here.
     "chromium/native-messaging-hosts/com.1password.1password.json".text = nmhManifest;
   };
 
   # 1Password's NMH installer only knows a hard-coded list of config dirs
-  # (chrome, chromium, brave, vivaldi, …). It never writes to Helium's or
-  # Orion's config trees. Seed NativeMessagingHosts for every user.
+  # (chrome, chromium, brave, vivaldi, …). It never writes to Helium's
+  # config tree. Seed NativeMessagingHosts for every user.
   system.userActivationScripts.onepasswordCustomBrowserNmh = {
     text = ''
       ${lib.concatMapStrings (dir: ''
@@ -121,11 +106,6 @@ in
         mkdir -p "$nmh_dir"
         printf '%s\n' '${nmhManifest}' > "$nmh_dir/com.1password.1password.json"
       '') nmhConfigDirs}
-      ${lib.concatMapStrings (dir: ''
-        nmh_dir="$HOME/${dir}/NativeMessagingHosts"
-        mkdir -p "$nmh_dir"
-        printf '%s\n' '${nmhManifest}' > "$nmh_dir/com.1password.1password.json"
-      '') nmhHomeRelativeDirs}
     '';
   };
 }

@@ -7,6 +7,10 @@
 
 let
   bunHome = "${config.home.homeDirectory}/.bun";
+  scannerPackage = "@socketsecurity/bun-security-scanner";
+  # Bun only resolves a bare scanner package name from the project's
+  # node_modules. The global bunfig must point at the globally installed file.
+  scannerEntry = "install/global/node_modules/${scannerPackage}/dist/index.js";
 
   # CLIs installed with `bun add --global`. This list is *not* materialized as
   # home.file — a store symlink would make ~/.bun/install/global (and often the
@@ -22,6 +26,7 @@ let
     "@earendil-works/pi-tui"
     "@cline/cli-linux-x64"
     "@earendil-works/pi-coding-agent"
+    "${scannerPackage}"
     "agent-browser"
     "clerk"
     "command-code"
@@ -52,6 +57,9 @@ in
     # Defaults — listed so we never point these at a store path.
     globalDir = "~/.bun/install/global"
     globalBinDir = "~/.bun/bin"
+
+    [install.security]
+    scanner = "${bunHome}/${scannerEntry}"
 
     [run]
     shell = "bun"
@@ -91,6 +99,19 @@ in
       fi
 
       if [ -x "$BUN_INSTALL/bin/bun" ]; then
+        # The security scanner is configured globally by absolute path. On a
+        # fresh install that file does not exist yet, and bun refuses to run
+        # any install (including this global add) until the scanner exists.
+        # Bootstrap it once under a clean HOME so the global bunfig is not read.
+        if [ ! -f "$BUN_INSTALL/${scannerEntry}" ]; then
+          echo "bun: bootstrapping ${scannerPackage}"
+          bootstrap_home="$(mktemp -d)"
+          HOME="$bootstrap_home" XDG_CONFIG_HOME="$bootstrap_home/.config" \
+            "$BUN_INSTALL/bin/bun" add --global ${lib.escapeShellArg scannerPackage} \
+            || echo "bun: scanner bootstrap skipped (offline or registry?)" >&2
+          rm -rf "$bootstrap_home"
+        fi
+
         echo "bun: ensuring global packages"
         "$BUN_INSTALL/bin/bun" add --global --prefer-latest \
           ${lib.escapeShellArgs globalPackages} \

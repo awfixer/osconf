@@ -27,6 +27,7 @@
     pkgs.rust-nightly
     pkgs.mold
     pkgs.kache
-    pkgs.cargo-sweep
+    pkgs.cargo-clean-all
+    pkgs.cargo-binstall
   ];
 }

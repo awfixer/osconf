@@ -10,7 +10,7 @@ import uvicorn
 from helium_devtools.cdp_shim import CdpServer, start_cdp
 from helium_devtools.config import Config
 from helium_devtools.ext_hub import ExtHub
-from helium_devtools.mcp_agg import attach_child_tools, build_mcp, child_argv
+from helium_devtools.mcp_agg import build_mcp
 
 running: ServeHandle | None = None
 
@@ -64,9 +64,6 @@ async def serve(cfg: Config) -> None:
         mcp.settings.host = cfg.bind
         mcp.settings.port = cfg.mcp_port if cfg.mcp_port else 0
         mcp.settings.streamable_http_path = "/mcp"
-        if cfg.cdp_mcp:
-            cmd, args = child_argv(cfg.cdp_mcp, f"http://{cfg.bind}:{cfg.cdp_port}")
-            await attach_child_tools(mcp, cmd, args)
         # Bind here so EADDRINUSE is OSError; uvicorn.Server.startup sys.exit()s instead.
         mcp_sock = _bind_tcp(cfg.bind, mcp.settings.port)
         bound = int(mcp_sock.getsockname()[1])
@@ -83,9 +80,6 @@ async def serve(cfg: Config) -> None:
         await http_task
     finally:
         signal.signal(signal.SIGTERM, prev_term)
-        child = getattr(mcp, "_child", None) if mcp is not None else None
-        if child is not None:
-            await child.stop()
         if uv_server is not None:
             uv_server.should_exit = True
         if http_task is not None:

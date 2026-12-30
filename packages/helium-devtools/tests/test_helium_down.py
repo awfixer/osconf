@@ -46,7 +46,7 @@ async def test_serve_status_via_json_version(tmp_path):
     token = "ab" * 32
     p = tmp_path / "token"
     p.write_text(token)
-    cfg = Config(token=token, token_file=p, ext_port=0, mcp_port=0, cdp_port=0, cdp_mcp=None)
+    cfg = Config(token=token, token_file=p, ext_port=0, mcp_port=0, cdp_port=0)
     task = asyncio.create_task(serve(cfg))
     await asyncio.sleep(0.2)
     # serve must expose cfg-bound ports on a returned handle OR mutate cfg.
@@ -75,7 +75,7 @@ async def test_sigterm_stops_serve(tmp_path):
     token = "ab" * 32
     p = tmp_path / "token"
     p.write_text(token)
-    cfg = Config(token=token, token_file=p, ext_port=0, mcp_port=0, cdp_port=0, cdp_mcp=None)
+    cfg = Config(token=token, token_file=p, ext_port=0, mcp_port=0, cdp_port=0)
     task = asyncio.create_task(serve(cfg))
     for _ in range(50):
         if server_mod.running is not None:

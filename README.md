@@ -61,7 +61,7 @@ A package whose upstream is not a GitHub/npm/apt source can ship an executable `
 
 - **nixpkgs** — `nixos-unstable`, with `allowUnfree`
 - **home-manager**, **sops-nix** — follow nixpkgs
-- **nix-flatpak** — `v0.8.0` (Cohesion on Flathub, Orion GTK beta on its own remote)
+- **nix-flatpak** — `v0.8.0` (Cohesion on Flathub)
 - **acwm** — [awfixer/acwm](https://github.com/awfixer/acwm) (`github:awfixer/acwm`), the Zig Wayland compositor. It keeps its own locked nixpkgs (libinput 1.31.3 / wlroots 0.20.2) to avoid the system libinput 1.33.0 touchpad tap-state abort; branch input, moved by `nfu` or `scripts/update-pins.py --inputs`
 - **rust-overlay** — nightly toolchain overlay (`nixpkgs` follows), moved by `nfu`
 - **hermes-agent** — [Hermes Agent](https://github.com/NousResearch/hermes-agent) flake pinned to `v1.0.7` (tag input; `update-pins.py` bumps it). Builds the CLI (`hermes-cli`) and Electron desktop (`hermes-desktop`), combined as `hermes-agent`. Keeps upstream's locked nixpkgs for its patchelf patch.
@@ -76,24 +76,24 @@ The host is a fanless MacBook9,1:
 
 Imported modules in `modules/default.nix`:
 
-- **environment** — systemd-boot, NetworkManager, Cloudflare timesync, `en_US.UTF-8`, `America/Los_Angeles`, daily CLI and GUI packages (Signal, Telegram, Ghostty, foot, Zed, Lapce, Chromium, Discord Canary/Phoenix, Readest, media/CLI tools)
+- **environment** — systemd-boot, NetworkManager, Cloudflare timesync, `en_US.UTF-8`, `America/Los_Angeles`, daily CLI and GUI packages (Signal, Telegram, Ghostty, foot, Zed, Lapce, Discord Canary/Phoenix, Readest, media/CLI tools)
 - **desktop** — SDDM Wayland with the `sddm-astronaut` theme, dconf/gvfs, upower, power-profiles-daemon, Intel iGPU graphics, `NIXOS_OZONE_WL=1`. libinput tapping is disabled because nixpkgs Weston/libinput 1.33.0 aborts on this laptop's Apple SPI touchpad at the SDDM greeter; acwm uses its own locked libinput 1.31.3.
 - **acwm** — Wayland session default, login entry, oo7 Secret Service/portal, and absolute-path overrides for the `acwm-portal` user units
-- **1password** — browser support manifest, allowed browser list, and Chromium-family native messaging hosts (Helium, Orion GTK, Brave)
-- **chromium** — system Chromium with the 1Password extension, `FIRECRAWL_CHROME_PATH`, and a shared managed policy pointing Chromium-family browsers (including Helium) at NextDNS and trusting the NextDNS Root CA (`modules/certs/nextdns-root-ca.cer`)
+- **1password** — browser support manifest, allowed browser list, and Chromium-family native messaging host for Helium
+- **helium** — Helium managed policy with 1Password/Privacy Badger/Consent-O-Matic force-install and extension allowlist, NextDNS DoH and root CA, privacy/RAM/download defaults; sets `FIRECRAWL_CHROME_PATH` to Helium
 - **firewall** — inbound traffic dropped, no open ports, ping disabled, OpenSSH server and initrd SSH disabled
 - **security** — AppArmor, auditd rules, USBGuard, fwupd, sudo hardening, PAM fail delays, kernel hardening sysctls and cmdline params
-- **privacy** — Tor Browser, Mullvad Browser, tor/torsocks/nyx and Mullvad VPN installed; all tor and mullvad daemons left off
-- **flatpak** — `flathub` and `orion-beta` remotes with Cohesion and Orion GTK installed
+- **privacy** — Tor, torsocks, nyx, pluggable transports, and Mullvad VPN installed; all tor and mullvad daemons left off
+- **flatpak** — `flathub` remote with Cohesion installed
 - **nixpkgs** — the local package overlay, flakes enabled, `max-jobs = 1` (8 GiB machine)
 - **nixld** — `programs.nix-ld` with GTK/X11/Wayland/GL libraries for unpatched binaries
 - **playwright** — Playwright CLI, driver, browsers, and MCP server on one nixpkgs revision; session env points local npm/Bun installs at the store browsers
-- **rust** — `rust-overlay` nightly toolchain with clippy, rustfmt, rust-analyzer, cranelift preview, plus mold, kache, and cargo-sweep
+- **rust** — `rust-overlay` nightly toolchain with clippy, rustfmt, rust-analyzer, cranelift preview, plus mold, kache, cargo-clean-all, and cargo-binstall
 - **programming** — Go, Kotlin/Gradle/JDK, Android tools, protobuf, OpenTofu, just, Clang, PHP/Composer, Gleam, Erlang/Elixir, GCC/make, Python, Node, uv, watchman
 - **hacking** — scanners and packet tools (nmap, nikto, Burp Suite, Metasploit, tcpdump, masscan, DNS recon tools, etc.)
 - **services** — xkb `us`, PipeWire/WirePlumber, Docker, Bluetooth + Blueman, RTKit
 - **systemd** — OOM killers disabled, `DefaultOOMPolicy=continue`, overcommit and panic-on-OOM sysctls, no IO/IP accounting
-- **gc** — central disk-cleanup policy: 8–20 GiB free-store bounds, daily GC keeping 7 days of generations, weekly store optimise, Docker prune (volumes included), cargo-sweep, user cache cleanup with exclusions, OpenCode snapshot pruning, Bun/npm cache pruning, trash cleanup; all gated on load/builders/auto-update lock
+- **gc** — central disk-cleanup policy: 8–20 GiB free-store bounds, daily GC keeping 7 days of generations, weekly store optimise, Docker prune (volumes included), cargo-clean-all, user cache cleanup with exclusions, OpenCode snapshot pruning, Bun/npm cache pruning, trash cleanup; all gated on load/builders/auto-update lock
 - **auto-update** — the two timers and locked rebuild services described above
 - **users** — `awfixer` in `networkmanager`, `wheel`, `docker`, shell `zsh`, core dumps disabled
 - **programs** — zsh/htop/iftop enabled, atop CLI only
@@ -105,9 +105,9 @@ Imported modules in `home-manager/default.nix` configure user `awfixer`:
 
 - **acwm** — Wayland compositor settings (monitor scale 1.5, floating bar, tile layout, keybinds, 1Password autostart)
 - **ghostty** — Ghostty config (JetBrains Mono, black background, zsh integration; binary installed system-wide)
-- **helium** / **helium-devtools** — Helium wrapper with the devtools extension, remote-debugging seeding, and `helium-devtools` MCP server; activation generates the bridge token/config
+- **helium** / **helium-devtools** — Helium wrapper with the devtools extension, remote-debugging seeding, and `helium-devtools` MCP server (Helium tools only); activation generates the bridge token/config
 - **rust** — nightly cargo wrapper (cranelift for dev, llvm for debugging) and cargo config
-- **bun** / **bun-only** — pinned `bun add --global` CLIs plus the Bun-only setup: `node` and `nodejs` (in the profile and `~/.local/bin`) are symlinks to `~/.bun/bin/bun`, so Node commands run on Bun (including tools like argent's tool-server that spawn `node`); `npm`, `npx`, `pnpm`, `pnpx`, `yarn`, `yarnpkg`, and `corepack` are shadowed by a launcher that exits 127 with a JSON error naming the `bun`/`bunx` replacement (and transparently re-execs `#!/usr/bin/env node` CLIs under `~/.bun/install/global` with Bun)
+- **bun** / **bun-only** — pinned `bun add --global` CLIs plus the Bun-only setup: `node` and `nodejs` (in the profile and `~/.local/bin`) are symlinks to `~/.bun/bin/bun`, so Node commands run on Bun (including tools like argent's tool-server that spawn `node`); `npm`, `npx`, `pnpm`, `pnpx`, `yarn`, `yarnpkg`, and `corepack` are shadowed by a launcher that exits 127 with a JSON error naming the `bun`/`bunx` replacement (and transparently re-execs `#!/usr/bin/env node` CLIs under `~/.bun/install/global` with Bun); the global `~/.bunfig.toml` enables Socket's `@socketsecurity/bun-security-scanner`, pointed at its file under `~/.bun/install/global/node_modules` because Bun only resolves package names from project dependencies (activation bootstraps it when missing and scans global package updates too)
 - **grok-shebangs** — activation rewrites `#!/bin/bash` shebangs under `~/.grok` and Hyprland custom scripts so NixOS can exec plugin hooks
 - **apps** — Command Code Desktop, Gloomberb, Grok Bot, Grok Build, Hermes Agent (CLI + desktop), OpenCode Desktop, Kraken Desktop, Spotifast, Penguin Mail, Wispr Flow
 - **readest** — wrapper persists Readest's CEF cache under `$XDG_STATE_HOME/readest` so cache cleanup doesn't log it out; desktop entry overridden
@@ -119,7 +119,7 @@ Imported modules in `home-manager/default.nix` configure user `awfixer`:
 - **appearance** — dark mode via GSettings/dconf
 - **packages** — CLI/GUI utilities, session helpers (gnome-calendar, power stats, mission-center, wlogout), on-demand LibreOffice, OnlyOffice, Ente Auth/Desktop, Filen
 - **user-dirs** — XDG user directories including `~/Projects`, locale `en_US`
-- **default.nix** — XDG MIME defaults: Chromium for HTML, Helium for HTTP(S), OnlyOffice for MS Office formats, LibreOffice for ODF, plus deep links (`kraken`, `cursor`, `grokbot`, `sand`, `wispr-flow`, `opencode`, `commandcode`, `readest`, `discord` → Discord Phoenix)
+- **default.nix** — XDG MIME defaults: Helium for HTML and HTTP(S), OnlyOffice for MS Office formats, LibreOffice for ODF, plus deep links (`kraken`, `cursor`, `grokbot`, `sand`, `wispr-flow`, `opencode`, `commandcode`, `readest`, `discord` → Discord Phoenix)
 
 ## Exported packages
 

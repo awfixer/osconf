@@ -31,7 +31,7 @@ in
 
   systemd.user.services.helium-devtools = {
     Unit = {
-      Description = "Helium DevTools MCP (CDP shim + chrome-devtools-mcp)";
+      Description = "Helium DevTools MCP (extension bridge + CDP shim)";
       After = [ "default.target" ];
     };
     Service = {
@@ -42,8 +42,6 @@ in
       MemoryHigh = "160M";
       MemoryMax = "220M";
       Environment = [
-        "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1"
-        "CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1"
         "HELIUM_DEVTOOLS_TOKEN_FILE=${tokenPath}"
         "HELIUM_USER_DATA_DIR=%h/.config/net.imput.helium"
       ];

@@ -2,7 +2,6 @@
 
 {
   # Packages only. Nothing here is started at boot.
-  # Tor Browser and Mullvad Browser carry their own network stacks.
   # `services.tor.enable` would start the system tor daemon.
   # `services.mullvad-vpn.enable` would start mullvad-daemon (and can
   # block traffic). Leave both off; the binaries are still on PATH.
@@ -31,9 +30,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    tor-browser
-    mullvad-browser
-
     tor
     torsocks
     nyx

@@ -3,7 +3,7 @@
   imports = [
     ./1password.nix
     ./auto-update.nix
-    ./chromium.nix
+    ./helium.nix
     ./environment.nix
     ./hacking.nix
     ./programming.nix

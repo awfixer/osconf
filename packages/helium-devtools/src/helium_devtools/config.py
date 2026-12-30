@@ -16,7 +16,6 @@ class Config:
     ext_port: int = 17320
     mcp_port: int = 17321
     cdp_port: int = 9222
-    cdp_mcp: str | None = None
 
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> Config:
@@ -29,5 +28,4 @@ class Config:
             ext_port=int(env.get("HELIUM_DEVTOOLS_EXT_PORT", "17320")),
             mcp_port=int(env.get("HELIUM_DEVTOOLS_MCP_PORT", "17321")),
             cdp_port=int(env.get("HELIUM_DEVTOOLS_CDP_PORT", "9222")),
-            cdp_mcp=env.get("HELIUM_DEVTOOLS_CDP_MCP") or None,
         )
