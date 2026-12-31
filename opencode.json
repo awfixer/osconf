@@ -16,6 +16,10 @@
           "mcp-nixos"
         ],
         "protocol": "2026-07-28"
+      },
+      "tigris": {
+        "type": "remote",
+        "url": "https://mcp.storage.dev/mcp"
       }
     }
   }

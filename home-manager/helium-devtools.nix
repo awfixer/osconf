@@ -13,16 +13,12 @@ in
 
   home.activation.heliumDevtoolsToken = lib.hm.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
     dir="${config.xdg.dataHome}/helium-devtools"
-    mkdir -p "$dir/extension"
-    chmod 700 "$dir" "$dir/extension"
+    mkdir -p "$dir"
+    chmod 700 "$dir"
     if [ ! -f "$dir/token" ]; then
       ${pkgs.openssl}/bin/openssl rand -hex 32 > "$dir/token"
       chmod 600 "$dir/token"
     fi
-    token=$(cat "$dir/token")
-    umask 077
-    printf '%s\n' "{\"bridgeUrl\":\"ws://127.0.0.1:17320\",\"token\":\"$token\"}" > "$dir/extension/config.json"
-    chmod 600 "$dir/extension/config.json"
     # Persist helium://inspect remote debugging across rebuilds. No-op
     # while Helium holds SingletonLock (next launch seeds via wrapper).
     ${pkgs.helium-devtools}/bin/helium-devtools-seed-remote-debugging \

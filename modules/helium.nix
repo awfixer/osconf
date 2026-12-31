@@ -17,8 +17,6 @@ let
     "cnclkfmjefmdhpdelbalcjohfnnkccja" # Linear
     "gppongmhjkpfnbhagpmjfkannfbllamg" # Wappalyzer
     "mfnicocicmmlkpjnaffgihfjhdgjkdjg" # OpenCode Browse
-    "ghkonihajciaaogfpjfcipocijnopacm" # ACW Discord Companion (unpacked)
-    "naihgakenljmbdlfbdhbcinljinkiabc" # Grok Helium DevTools (unpacked)
   ];
 
   # NextDNS Root CA (O=NextDNS Inc., CN=NextDNS Root CA), SHA-256

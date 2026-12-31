@@ -1,10 +1,6 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  extDir = "${config.xdg.dataHome}/helium-devtools/extension";
-  # Unpacked ACW Discord Companion extension from the acwrest checkout.
-  # Helium loads both extensions from the comma-separated --load-extension list.
-  acwDiscordCompanionDir = "/home/awfixer/Projects/acwrest/Extensions/Discord";
   heliumWrapped = pkgs.symlinkJoin {
     name = "helium-browser-devtools";
     paths = [ pkgs.helium-browser ];
@@ -20,9 +16,6 @@ let
       # every hop created the same tab.
       wrapProgram $out/bin/helium \
         --run "${pkgs.helium-devtools}/bin/helium-devtools-seed-remote-debugging >/dev/null 2>&1 || true" \
-        --add-flags "--load-extension=${extDir},${acwDiscordCompanionDir}" \
-        --add-flags "--disable-features=DisableLoadExtensionCommandLineSwitch" \
-        --add-flags "--silent-debugger-extension-api" \
         --add-flags "--disable-infobars" \
         --add-flags "--exclude-switches=enable-automation"
     '';

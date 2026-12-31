@@ -35,6 +35,7 @@
     signal-desktop
     telegram-desktop
     obsidian
+    pkg-config
     ffmpeg
     mediainfo
     gource
