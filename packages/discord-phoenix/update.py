@@ -3,10 +3,11 @@
 
 Phoenix is distributed separately from the Electron client at
 /distributions/phoenix/manifests/latest. This pins the newest Linux x64 build
-on the stable channel.
+on the canary channel, whose builds are refreshed daily and expire after two
+weeks; the stable channel lags behind and can expire before a new build lands.
 
 Usage:
-  ./update.py            # fetch the latest stable Phoenix manifest and rewrite sources.json
+  ./update.py            # fetch the latest canary Phoenix manifest and rewrite sources.json
   ./update.py --check    # exit 1 if a newer build is available, write nothing
   ./update.py --print    # print the generated sources.json
 """
@@ -25,7 +26,7 @@ SOURCES = HERE / "sources.json"
 # The updater API rejects requests without a Discord-Updater user agent.
 ENDPOINT = (
     "https://updates.discord.com/distributions/phoenix/manifests/latest"
-    "?channel=stable&platform=linux&arch=x64"
+    "?channel=canary&platform=linux&arch=x64"
 )
 USER_AGENT = "Discord-Updater/1"
 

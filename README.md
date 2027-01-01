@@ -34,7 +34,7 @@ A pin stays where it is when a comment above it says `# update: skip`, when a fl
 A package whose upstream is not a GitHub/npm/apt source can ship an executable `update.py` next to its `default.nix`; the update script discovers and runs it:
 
 - `packages/discord-canary` — `updates.discord.com`; pin lives in `sources.json`, `update.py --check` reports without writing
-- `packages/discord-phoenix` — stable Phoenix channel; same `sources.json` / `update.py` layout
+- `packages/discord-phoenix` — canary Phoenix channel; same `sources.json` / `update.py` layout
 - `packages/opencode-desktop` — opencode.ai desktop update API; `update.py` reads the `linux-x64-appimage` target's version, URL, and SHA-256 into `sources.json`
 - `packages/command-code-desktop` — `commandcode.ai/download/linux?arch=x64` redirect / `CommandCodeAI/desktop` releases; `update.py` pins the latest Linux amd64 `.deb` URL and SHA-256 into `sources.json`
 
@@ -139,7 +139,7 @@ nix build .#kraken-desktop
 | `hermes-agent` | Hermes Agent CLI/TUI and Electron desktop app (`hermes` + `hermes-desktop`) |
 | `hermes-cli`, `hermes-desktop` | Granular upstream Hermes Agent CLI and desktop outputs |
 | `discord-canary` | Vanilla Discord Canary (latest Linux x64 build from updates.discord.com) |
-| `discord-phoenix` | Discord Phoenix, the Rust client (latest stable Linux x64 build) |
+| `discord-phoenix` | Discord Phoenix, the Rust client (latest canary Linux x64 build) |
 | `kraken-desktop` | Kraken Desktop |
 | `spotifast` | Spotifast native Spotify client |
 | `penguin-mail` | Penguin Mail (GTK4 / WebKitGTK) |

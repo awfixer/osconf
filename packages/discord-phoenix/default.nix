@@ -34,8 +34,12 @@ let
 
       mkdir -p $out/opt/discord-phoenix
       brotli -d < $src | tar x -C $out/opt/discord-phoenix --strip-components=1 files
-      chmod +x $out/opt/discord-phoenix/Discord \
-        $out/opt/discord-phoenix/bin/discord-phoenix
+      chmod +x $out/opt/discord-phoenix/bin/discord-phoenix
+      for launcher in Discord DiscordCanary; do
+        if [ -e "$out/opt/discord-phoenix/$launcher" ]; then
+          chmod +x "$out/opt/discord-phoenix/$launcher"
+        fi
+      done
 
       runHook postInstall
     '';
@@ -78,7 +82,7 @@ let
   runScript = writeShellScript "discord-phoenix-run" ''
     export GST_PLUGIN_SYSTEM_PATH_1_0="${lib.makeSearchPath "lib/gstreamer-1.0" gstPlugins}"
     export GST_PLUGIN_SCANNER="${gst_all_1.gstreamer}/libexec/gstreamer-1.0/gst-plugin-scanner"
-    exec ${app}/opt/discord-phoenix/Discord "$@"
+    exec ${app}/opt/discord-phoenix/bin/discord-phoenix "$@"
   '';
 in
 buildFHSEnv {

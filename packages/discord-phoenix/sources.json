@@ -1,7 +1,7 @@
 {
   "distro": {
-    "hash": "sha256-XAfeyagvi1UQsdkOlftxzgU7LABnoKeyPztHaPYBpGs=",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102204/full.distro"
+    "hash": "sha256-8RtVqxO4W1VaoAqla2oMeDK19rDge+40Jyoh1jEWjQM=",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102350/full.distro"
   },
-  "version": "2.0.102204"
+  "version": "2.0.102350"
 }
